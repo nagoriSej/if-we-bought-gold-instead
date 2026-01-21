@@ -88,7 +88,7 @@ No frameworks. No APIs. Fully static.
 
 ##  Live Demo
 
- *(Add GitHub Pages link here once deployed)*
+ *https://nagorisej.github.io/if-we-bought-gold-instead/*
 
 ---
 
