@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>If We Bought Gold Instead</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      padding: 20px;
+      max-width: 800px;
+      margin: auto;
+    }
+    h1 {
+      text-align: center;
+    }
+    select, button {
+      padding: 10px;
+      font-size: 16px;
+      margin-top: 10px;
+      width: 100%;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      margin-top: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .item-image {
+      font-size: 60px;
+      text-align: center;
+    }
+    .highlight {
+      font-weight: bold;
+      color: #b8860b;
+    }
+    .quote {
+      margin-top: 15px;
+      font-style: italic;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🥇 If We Bought Gold Instead</h1>
+<p>
+  Select something your family spent money on in the year 2000 and see what
+  it could be worth today if the same amount was invested in gold.
+</p>
+
+<select id="itemSelect">
+  <option value="">-- Select an item --</option>
+</select>
+
+<button onclick="calculate()">Convert to Gold</button>
+
+<div id="result"></div>
+
+<script>
+  // Assumptions
+  const goldPrice2000 = 440;   // ₹ per gram
+  const goldPriceToday = 6500; // ₹ per gram
+
+  const items = [
+    {
+      name: "Samosa",
+      price2000: 5,
+      priceToday: 20,
+      emoji: "🥟",
+      quote: "That samosa was tasty for 5 minutes. Gold would’ve lasted 25 years."
+    },
+    {
+      name: "Tea",
+      price2000: 3,
+      priceToday: 15,
+      emoji: "☕",
+      quote: "Sip the tea, but don’t drink your future."
+    },
+    {
+      name: "Movie Ticket",
+      price2000: 25,
+      priceToday: 250,
+      emoji: "🎬",
+      quote: "The movie ended. Gold never does."
+    },
+    {
+      name: "Petrol (1 litre)",
+      price2000: 30,
+      priceToday: 105,
+      emoji: "⛽",
+      quote: "Fuel burns. Gold shines."
+    },
+    {
+      name: "Nokia Phone",
+      price2000: 6000,
+      priceToday: 2000,
+      emoji: "📱",
+      quote: "The phone is gone. The gold would still be here."
+    },
+    {
+      name: "Colour TV",
+      price2000: 15000,
+      priceToday: 20000,
+      emoji: "📺",
+      quote: "Channels changed. Gold stayed premium."
+    },
+    {
+      name: "Refrigerator",
+      price2000: 12000,
+      priceToday: 30000,
+      emoji: "🧊",
+      quote: "The fridge cooled food. Gold heated net worth."
+    },
+    {
+      name: "Big Wedding (1000 people)",
+      price2000: 500000,
+      priceToday: 2500000,
+      emoji: "💍",
+      quote: "Guests forgot the food. Gold would not forget you."
+    },
+    {
+      name: "Plot of Land",
+      price2000: 200000,
+      priceToday: 4000000,
+      emoji: "🌱",
+      quote: "Land grew slowly. Gold sprinted silently."
+    },
+    {
+      name: "Small House",
+      price2000: 800000,
+      priceToday: 12000000,
+      emoji: "🏠",
+      quote: "Shelter is essential. But opportunity cost still knocks."
+    }
+  ];
+
+  // Populate dropdown
+  const select = document.getElementById("itemSelect");
+  items.forEach((item, index) => {
+    const option = document.createElement("option");
+    option.value = index;
+    option.textContent = item.name;
+    select.appendChild(option);
+  });
+
+  function calculate() {
+    const index = select.value;
+    if (index === "") return;
+
+    const item = items[index];
+
+    const goldBought = item.price2000 / goldPrice2000;
+    const goldValueToday = goldBought * goldPriceToday;
+    const difference = goldValueToday - item.priceToday;
+
+    document.getElementById("result").innerHTML = `
+      <div class="card">
+        <div class="item-image">${item.emoji}</div>
+
+        <p><strong>Item:</strong> ${item.name}</p>
+        <p><strong>Price in 2000:</strong> ₹${item.price2000}</p>
+        <p><strong>Gold bought in 2000:</strong> ${goldBought.toFixed(3)} grams</p>
+
+        <p class="highlight">
+          Value of that gold today: ₹${goldValueToday.toFixed(0)}
+        </p>
+
+        <p><strong>Item price today:</strong> ₹${item.priceToday}</p>
+
+        <p class="highlight">
+          Difference: ₹${difference.toFixed(0)}
+        </p>
+
+        <hr>
+
+        <p>
+          <strong>How this was calculated:</strong><br>
+          ₹${item.price2000} ÷ ₹440 (gold price per gram in 2000)
+          = ${goldBought.toFixed(3)}g of gold.<br>
+          That gold × ₹6,500 (today’s gold price)
+          = ₹${goldValueToday.toFixed(0)}.
+        </p>
+
+        <p class="quote">“${item.quote}”</p>
+      </div>
+    `;
+  }
+</script>
+
+</body>
+</html>
